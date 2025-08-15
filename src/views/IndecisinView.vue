@@ -1,16 +1,15 @@
-<!-- Fuente: https://tailwindcomponents.com/component/chat-layout -->
 <template>
-  <div class="bg-gray-100 h-screen flex flex-col max-w-lg mx-auto">
+  <div class="bg-gray-100 min-h-screen flex flex-col w-full sm:max-w-lg mx-auto">
     <div class="bg-blue-500 p-4 text-white flex justify-between items-center">
       <span>chat 🟢</span>
     </div>
-        <div class="w-full text-center mb-2 mt-4 text-gray-600 text-sm">
+    <div v-if="message.length === 0" class="w-full text-center mb-2 mt-4 text-gray-600 text-sm">
       ¡Bienvenido! Haz una pregunta que termine con un signo de interrogación (?) y la IA te responderá con sí, no o tal vez.
     </div>
-
-   <ChatMessages :messages = message />
-
-    <MessageBox  @send-message="onMessage($event)" />
+    <div class="flex-1 overflow-y-auto">
+      <ChatMessages :messages="message" />
+    </div>
+    <MessageBox @send-message="onMessage($event)" />
   </div>
 </template>
 
@@ -18,15 +17,9 @@
 import ChatMessages from '@/components/chat/ChatMessages.vue';
 import MessageBox from '@/components/chat/MessageBox.vue';
 import { useChat } from '@/Composables/useChat';
-import type { ChatMessage } from '@/interfaces/chat-interface';
-import { ref } from 'vue';
 
-
- const {message,onMessage} = useChat();
-
-
+const { message, onMessage } = useChat();
 </script>
-
 
 <style scoped>
 .typing-dots {
