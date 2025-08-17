@@ -1,16 +1,17 @@
 <template>
-    <div class="bg-white p-4 flex items-center">
+    <div class="bg-white p-4 flex items-center ">
       
       <input
         type="text"
         placeholder="Pregunta y termina con un signo de interrogación (?)"
-        class="flex-1 border rounded-full px-4 py-2 focus:outline-none"
+        class="flex-1 border rounded-full px-4 py-2 focus:outline-none m-1"
         v-model="messaje"
         @keypress.enter="sendMessage"
       
         />
       <button
-        class="bg-blue-500 text-white rounded-full p-2 ml-2 hover:bg-blue-600 focus:outline-none"
+        class="bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-full p-3 shadow-md 
+             hover:scale-105 transition-transform duration-200"
         @click="sendMessage"
         
       >
